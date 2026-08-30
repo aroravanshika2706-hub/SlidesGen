@@ -1,69 +1,138 @@
-# Image Search with Multiple Sources
+# SlidesGen
 
-This module provides image search functionality using multiple sources:
-1. DuckDuckGo (no API key required)
-2. Unsplash API (requires API key)
-3. Google Custom Search API (requires API key and Custom Search Engine ID)
+**SlidesGen** is a project that helps convert research papers and PDF documents into structured PowerPoint presentations. It extracts useful information from the document, generates summaries and keywords, and uses image search to make the presentation more informative and visually appealing.
 
-## Setup
+## 📌 Project Overview
 
-1. Install the required dependencies:
+Creating presentations from lengthy research papers can take a lot of time. SlidesGen aims to simplify this process by automatically processing a PDF and generating presentation content from it.
+
+
+## ✨ Features
+
+* Upload and process PDF documents
+* Extract text from PDF files
+* Generate summaries from the extracted content
+* Extract important keywords
+* Search for relevant images
+* Download images for use in presentations
+* Generate PowerPoint presentations automatically
+* Create structured slides from the processed document
+
+## 🛠️ Technologies Used
+
+* **Python**
+* **Streamlit** – User interface
+* **python-pptx** – PowerPoint generation
+* **pdfplumber / pdfminer.six** – PDF text extraction
+* **Transformers (BART)** – Text summarization
+* **Sentence Transformers** – Text embeddings
+* **KeyBERT** – Keyword extraction
+* **Scikit-learn** – TF-IDF and text processing
+* **LlamaIndex** – Document processing
+* **Google Gemini Embeddings** – Embedding generation
+* **DuckDuckGo / Unsplash / Google Custom Search** – Image search
+* **python-dotenv** – Environment variable management
+
+## ⚙️ How It Works
+
+The basic workflow of SlidesGen is:
+
+```text
+PDF / Research Paper
+        ↓
+   Text Extraction
+        ↓
+   Text Processing
+        ↓
+ Summary & Keyword Extraction
+        ↓
+     Image Search
+        ↓
+   Slide Generation
+        ↓
+   PowerPoint (.pptx)
+```
+
+## 🔍 Image Search
+
+SlidesGen includes an image-search module that can use multiple sources:
+
+1. **DuckDuckGo** – does not require an API key
+2. **Unsplash API** – requires an API key
+3. **Google Custom Search API** – requires an API key and Search Engine ID
+
+The image search module tries the available sources in sequence and uses the next source if a previous source does not return suitable results.
+## 🚀 Getting Started
+### 1. Clone the repository
 ```bash
-pip install python-dotenv requests Pillow duckduckgo_search
+git clone https://github.com/YOUR-USERNAME/Slideschain.git
+cd Slideschain
+```
+Replace `YOUR-USERNAME` with your GitHub username.
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
 ```
 
-2. Create a `.env` file in your project root with the following variables:
+If a `requirements.txt` file is not available, install the required packages manually according to the project files.
+
+### 3. Create the `.env` file
+
+Create a `.env` file in the project root and add the required API credentials.
+
+Example:
+
 ```env
-# Unsplash API credentials
-# Get from https://unsplash.com/developers
-UNSPLASH_API_KEY=your_unsplash_access_key_here
-
-# Google Custom Search API credentials
-# Get from https://developers.google.com/custom-search/v1/introduction
-GOOGLE_API_KEY=your_google_api_key_here
-# Get from https://programmablesearchengine.google.com/
-GOOGLE_CX=your_google_custom_search_engine_id_here
+UNSPLASH_API_KEY=your_unsplash_access_key
+GOOGLE_API_KEY=your_google_api_key
+GOOGLE_CX=your_google_custom_search_engine_id
 ```
 
-## Usage
+**Important:** Never upload your actual API keys or `.env` file to GitHub.
 
-The module will try each image source in sequence:
-1. First attempts to find images using DuckDuckGo
-2. If DuckDuckGo fails or returns no results, tries Unsplash
-3. If both fail, falls back to Google Custom Search
+### 4. Run the application
 
-Example usage:
+If the main Streamlit file is `app.py`, run:
 
-```python
-from image_handler import get_image
-
-# Search for an image
-image, save_path, aspect_ratio, url = get_image(
-    query="modern minimalist living room",
-    save_dir="images",
-    max_attempts=4
-)
-
-if image:
-    print(f"Image saved to: {save_path}")
-    print(f"Image aspect ratio: {aspect_ratio}")
-    print(f"Source URL: {url}")
-else:
-    print("Failed to find/download image")
+```bash
+streamlit run app.py
 ```
 
-## API Keys
+If your project uses a different main Python file, replace `app.py` with the appropriate filename.
 
-### Unsplash
-1. Sign up at https://unsplash.com/developers
-2. Create a new application
-3. Copy the Access Key to your `.env` file
+## 📂 Project Structure
 
-### Google Custom Search
-1. Create a project in Google Cloud Console
-2. Enable Custom Search API
-3. Create API credentials and copy the API key
-4. Go to https://programmablesearchengine.google.com/
-5. Create a new search engine
-6. Enable "Image Search"
-7. Copy the Search Engine ID (cx) to your `.env` file 
+The project is organized into different modules for document processing, text processing, image search, and presentation generation.
+
+```text
+Slideschain/
+│
+├── app.py
+├── requirements.txt
+├── .gitignore
+├── README.md
+│
+├── ... other project files
+│
+└── ...
+```
+
+
+## 👩‍💻 My Contribution
+
+This was developed as a **group project during our B.Tech final year**.
+
+My contribution included working on the project development, implementation, testing, and integration of the different modules used in SlidesGen.
+
+
+## 🔮 Future Improvements
+
+Some possible improvements include:
+
+* Improving the quality of automatically generated slides
+* Adding more image-search sources
+* Improving the visual design of generated presentations
+* Supporting additional document formats
+* Adding more customization options for presentation templates
+* Improving summarization for longer research papers
