@@ -433,7 +433,7 @@ with main_col:
     col1, col2, col3 = st.columns([2, 2, 1])
     with col2:
         # Logo is already shifted through global CSS
-        st.image("assets/college_logo.png", width=150)
+        st.title("SlidesGen")
     
     # Replace standard title with custom markdown to control font size - with reduced spacing
     st.markdown("<h1 style='text-align: center; color: black; font-size: 68px; margin-top: -10px;'>{}</h1>".format(APP_TITLE), unsafe_allow_html=True)
