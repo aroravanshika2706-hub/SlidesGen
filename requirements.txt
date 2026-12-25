@@ -20,7 +20,7 @@ llama-index-question-gen-openai==0.3.0
 llama-index-readers-file==0.4.7
 llama-index-readers-llama-parse==0.4.0
 llama-parse==0.6.21
-nltk==3.8.1
+nltk==3.9.2
 numpy==2.2.5
 streamlit
 openai==1.77.0
