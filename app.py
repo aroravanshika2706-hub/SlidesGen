@@ -486,7 +486,7 @@ if 'raw_config_text' not in st.session_state:
 
 # --- Load environment variables for core settings ---
 api_key = os.getenv("GEMINI_API_KEY", "")
-llm_model = os.getenv("LLM_MODEL", "gemini-1.5-flash-latest")
+llm_model = os.getenv("LLM_MODEL", "gemini-3.8-flash")
 embedding_model = os.getenv("EMBEDDING_MODEL", "models/gemini-embedding-001")
 if not api_key and st.session_state.app_state != 'initial':
     st.error("GEMINI_API_KEY environment variable is not set. Please set it in your .env file.")
