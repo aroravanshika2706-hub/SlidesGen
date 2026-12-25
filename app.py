@@ -190,6 +190,21 @@ try:
     from dotenv import load_dotenv
     load_dotenv()
     log.info("Environment variables loaded from .env.")
+    # --- Load Streamlit Cloud Secrets ---
+try:
+    for key in [
+        "GEMINI_API_KEY",
+        "UNSPLASH_API_KEY",
+        "GOOGLE_API_KEY",
+        "GOOGLE_CX",
+        "LLM_MODEL",
+        "EMBEDDING_MODEL"
+    ]:
+        if key in st.secrets:
+            os.environ[key] = str(st.secrets[key])
+
+except Exception as e:
+    log.warning("Could not load Streamlit secrets: %s", e)
 except ImportError:
     log.warning("python-dotenv not installed. Relying solely on system environment variables or direct input.")
 except Exception as e:
