@@ -186,11 +186,24 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # --- Attempt to load dotenv ---
+
+# --- Attempt to load dotenv ---
 try:
     from dotenv import load_dotenv
     load_dotenv()
     log.info("Environment variables loaded from .env.")
-    # --- Load Streamlit Cloud Secrets ---
+
+except ImportError:
+    log.warning(
+        "python-dotenv not installed. "
+        "Relying on system environment variables."
+    )
+
+except Exception as e:
+    log.warning("Error loading environment variables from .env: %s", e)
+
+
+# --- Load Streamlit Cloud Secrets ---
 try:
     for key in [
         "GEMINI_API_KEY",
@@ -205,10 +218,7 @@ try:
 
 except Exception as e:
     log.warning("Could not load Streamlit secrets: %s", e)
-except ImportError:
-    log.warning("python-dotenv not installed. Relying solely on system environment variables or direct input.")
-except Exception as e:
-    log.warning("Error loading environment variables from .env: %s", e)
+
 
 
 # --- LlamaIndex Imports ---
